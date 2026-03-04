@@ -17,12 +17,18 @@ def check_disk_full(disk, min_gb, min_percent):
         return True
     return False
 
+# its a wrapper function
+def check_root_full():
+    #return true if the root partition is full
+    return check_disk_full(disk="/", min_gb=2, min_percent=10)
+
+
 def main(): 
     if check_reboot():
         print("Pending Reboot.")
         sys.exit(1)
-    if check_disk_full(disk="/", min_gb=2, min_percent=10):
-        print("Disk full.")
+    if check_root_full():
+        print("Root partition full")
         sys.exit(1)
     
     print("Everything ok")
